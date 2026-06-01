@@ -9,9 +9,10 @@ dist/
 build/
 .eggs/
 *.egg
-.venv/
-venv/
-env/
+# Virtual environments (root-level only, not python_rl/env package)
+/.venv/
+/venv/
+/env/
 
 # PyTorch / ML artifacts
 *.pt
