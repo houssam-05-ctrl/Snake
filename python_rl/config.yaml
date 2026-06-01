@@ -1,0 +1,67 @@
+# ============================================================
+# Lava Escape RL — Central Configuration
+# ============================================================
+
+project:
+  name: "LavaEscapeRL"
+  seed: 42
+
+environment:
+  grid_width: 20
+  grid_height: 20
+  tile_size: 30          # pixels (for rendering)
+  max_steps: 500         # episode truncation
+
+  lava:
+    initial_count: 10    # lava tiles at episode start
+    spread_prob: 0.08    # P(empty tile → lava | lava neighbour)
+    cool_prob: 0.03      # P(lava → empty)
+    reignite_prob: 0.02  # P(cooled → lava again)
+    spread_interval: 5   # game steps between lava updates
+
+  obstacles:
+    count: 8             # static wall tiles
+    maze_style: true     # use Wilson's maze algorithm
+
+  food:
+    count: 3             # simultaneous food tiles
+    respawn: true
+
+rewards:
+  # Shaped (anti-Goodhart) — used by default
+  exit_bonus: 100.0
+  food_reward: 5.0
+  survival_per_step: 0.1
+  exploration_bonus: 0.5   # per newly visited cell
+  lava_proximity_penalty: -2.0
+  loop_penalty: -1.0       # if revisiting same tile within 20 steps
+  stagnation_penalty: -0.5 # if no progress for 30 steps
+
+  # Naive (Goodhart demo)
+  naive_food_only: 5.0
+  naive_survival_only: 0.1
+
+q_learning:
+  alpha: 0.1              # learning rate
+  gamma: 0.99             # discount factor
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.995
+  episodes: 5000
+
+dqn:
+  learning_rate: 0.0005
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.9995
+  batch_size: 64
+  replay_buffer_size: 50000
+  target_update_freq: 100  # steps
+  hidden_layers: [256, 256]
+  episodes: 3000
+
+logging:
+  log_every: 50           # episodes
+  save_model_every: 500   # episodes
+  results_dir: "../results"
