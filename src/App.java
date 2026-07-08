@@ -5,7 +5,7 @@ public class App {
         int boardWidth = 600;
         int boardHeight = boardWidth;
 
-        JFrame frame = new JFrame("Snake Game - Don't be LINA!");
+        JFrame frame = new JFrame("Snake Game - Don't be A LOSER!");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
